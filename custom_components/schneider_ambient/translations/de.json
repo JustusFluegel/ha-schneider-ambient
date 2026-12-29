@@ -1,0 +1,89 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "description": "{name} wird getestet: Das Licht wechselt ein paar Mal und geht dann auf den vorherigen Zustand zurück. Das dauert bis zu einer Minute. Schließe vorher die Handy-App, da das Licht eventuell nur eine Verbindung annimmt."
+      },
+      "user": {
+        "description": "Das Licht wird anschließend getestet: Es wechselt ein paar Mal und geht dann auf den vorherigen Zustand zurück. Das dauert bis zu einer Minute. Schließe vorher die Handy-App, da das Licht eventuell nur eine Verbindung annimmt.",
+        "data": {
+          "address": "Licht"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen. Schließe die Handy-App und prüfe, ob ein Bluetooth-Adapter oder ein ESPHome-Proxy mit aktiven Verbindungen in Reichweite ist."
+    },
+    "abort": {
+      "already_configured": "Dieses Licht ist bereits eingerichtet.",
+      "already_in_progress": "Dieses Licht wird bereits eingerichtet.",
+      "no_devices_found": "Kein Schneider-Licht gefunden. Schließe die Handy-App und prüfe, ob das Licht Strom hat und in Reichweite ist.",
+      "not_supported": "Dieses Gerät ist kein unterstütztes Schneider-Licht.",
+      "status_check_on": "Das Licht hat den Test bestanden. Die Statusabfrage ist jetzt an.",
+      "status_check_off": "Das Licht meldet nicht seinen echten Zustand. Die Statusabfrage ist jetzt aus."
+    },
+    "progress": {
+      "self_test": "Es wird getestet, ob das Licht seinen echten Zustand meldet. Es wechselt ein paar Mal."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einstellungen",
+        "description": "Die Handy-App kann sich nur verbinden, solange Home Assistant getrennt ist. Der erste Befehl nach einer Trennung dauert länger.",
+        "data": {
+          "connection": "Bluetooth-Verbindung",
+          "minutes": "Minuten bis zur Trennung",
+          "status_check": "Status regelmäßig abfragen",
+          "status_seconds": "Sekunden zwischen Statusabfragen"
+        },
+        "data_description": {
+          "minutes": "Gilt nur für „Nach einigen Minuten trennen“. Zählt ab dem letzten Befehl.",
+          "status_check": "Bemerkt Änderungen durch den Taster am Licht oder die Handy-App. Lass es aus, wenn das Licht den Test bei der Einrichtung nicht bestanden hat, sonst zeigt Home Assistant einen falschen Zustand. Um den Test zu wiederholen, wähle im Menü des Eintrags „Neu konfigurieren“.",
+          "status_seconds": "Mit „Verbunden bleiben“ geht es bis 0,1. Mit 0,2 wird zum Beispiel fünfmal pro Sekunde abgefragt. Sonst müssen es mindestens {seconds} sein."
+        }
+      }
+    },
+    "error": {
+      "needs_connection": "Wähle „Verbunden bleiben“ für weniger als {seconds} Sekunden."
+    }
+  },
+  "selector": {
+    "connection": {
+      "options": {
+        "stay_connected": "Verbunden bleiben",
+        "after_minutes": "Nach einigen Minuten trennen",
+        "after_action": "Nach jeder Aktion trennen"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Modus",
+        "state": {
+          "manual": "Manuell",
+          "standard": "Tageslicht, Standardkurve",
+          "custom": "Tageslicht, eigene Kurve"
+        }
+      }
+    }
+  },
+  "services": {
+    "detect_button": {
+      "name": "Tastendruck erkennen (experimentell)",
+      "description": "Beobachtet das Licht und meldet alles, was sich ändert, um herauszufinden, ob sich der Taster am Licht erkennen lässt. Starte die Aktion und drücke den Taster ein paar Mal. Am Licht wird nichts geändert.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange beobachtet wird."
+        },
+        "interval": {
+          "name": "Abfrageintervall",
+          "description": "Zeit zwischen zwei Abfragen. Mit 0,2 wird zum Beispiel fünfmal pro Sekunde abgefragt. Eine langsame Verbindung schafft sehr kurze Intervalle eventuell nicht."
+        }
+      }
+    }
+  }
+}

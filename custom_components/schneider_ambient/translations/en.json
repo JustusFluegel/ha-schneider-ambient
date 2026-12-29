@@ -1,0 +1,89 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "description": "This tests {name}: the light changes a few times and then goes back to how it was. It takes up to a minute. Close the phone app first, because the light may accept only one connection."
+      },
+      "user": {
+        "description": "The light is tested next: it changes a few times and then goes back to how it was. It takes up to a minute. Close the phone app first, because the light may accept only one connection.",
+        "data": {
+          "address": "Light"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect. Close the phone app and check that a Bluetooth adapter or an ESPHome proxy with active connections is in range."
+    },
+    "abort": {
+      "already_configured": "This light is already set up.",
+      "already_in_progress": "This light is already being set up.",
+      "no_devices_found": "No Schneider light found. Close the phone app and check that the light has power and is in range.",
+      "not_supported": "This device is not a supported Schneider light.",
+      "status_check_on": "The light passed the test. The status check is now on.",
+      "status_check_off": "The light does not report its real state. The status check is now off."
+    },
+    "progress": {
+      "self_test": "Testing if the light reports its real state. It changes a few times."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "description": "The phone app can only connect while Home Assistant is disconnected. The first command after a disconnect takes longer.",
+        "data": {
+          "connection": "Bluetooth connection",
+          "minutes": "Minutes until disconnect",
+          "status_check": "Check the status regularly",
+          "status_seconds": "Seconds between status checks"
+        },
+        "data_description": {
+          "minutes": "Only used with \"Disconnect after some minutes\". Counts from the last command.",
+          "status_check": "Notices changes made with the light's own button or the phone app. Leave it off if the light failed the test when it was set up, or Home Assistant will show a wrong state. To repeat the test, choose Reconfigure in the menu of the entry.",
+          "status_seconds": "With \"Stay connected\" this can be as low as 0.1. For example, 0.2 checks five times a second. Otherwise it must be at least {seconds}."
+        }
+      }
+    },
+    "error": {
+      "needs_connection": "Choose \"Stay connected\" for less than {seconds} seconds."
+    }
+  },
+  "selector": {
+    "connection": {
+      "options": {
+        "stay_connected": "Stay connected",
+        "after_minutes": "Disconnect after some minutes",
+        "after_action": "Disconnect after every action"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "manual": "Manual",
+          "standard": "Daylight, standard curve",
+          "custom": "Daylight, own curve"
+        }
+      }
+    }
+  },
+  "services": {
+    "detect_button": {
+      "name": "Detect button presses (experimental)",
+      "description": "Watches the light and reports everything that changes, to find out if presses of its own button can be detected. Start it and press the button a few times. It does not change the light.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long to watch."
+        },
+        "interval": {
+          "name": "Polling interval",
+          "description": "Time between two checks. For example, 0.2 checks five times a second. A slow connection may not keep up with very short intervals."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "entity": {
+    "select": {
+      "mode": {
+        "default": "mdi:theme-light-dark"
+      }
+    }
+  },
+  "services": {
+    "detect_button": {
+      "service": "mdi:gesture-tap-button"
+    }
+  }
+}

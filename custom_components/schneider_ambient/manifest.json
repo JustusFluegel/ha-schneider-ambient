@@ -1,0 +1,23 @@
+{
+  "domain": "schneider_ambient",
+  "name": "Schneider Ambient Light",
+  "bluetooth": [
+    {
+      "service_uuid": "b35d95c0-6a68-437e-abe7-0ebffd8e0661"
+    },
+    {
+      "service_uuid": "b74e95c0-d194-41ad-8d4c-c6b4719fb816"
+    }
+  ],
+  "categories": ["lighting.bulbs_lamps"],
+  "codeowners": ["@JustusFluegel"],
+  "config_flow": true,
+  "connectivity": ["bluetooth"],
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/JustusFluegel/ha-schneider-ambient",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/JustusFluegel/ha-schneider-ambient/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
