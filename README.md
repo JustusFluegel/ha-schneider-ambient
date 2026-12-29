@@ -80,6 +80,10 @@ As YAML:
 
 ## Problems
 
+If the light is listed under Settings > Connectivity > Bluetooth but is not discovered,
+check its name there. A proxy that only scans passively sees the name but not the service,
+and then the light is only recognised if the name starts with `WSC`.
+
 Add this to `configuration.yaml`, restart, try again and look at the log:
 
     logger:

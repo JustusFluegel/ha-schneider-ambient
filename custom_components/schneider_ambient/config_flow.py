@@ -46,7 +46,7 @@ from .const import (
     STAY_CONNECTED,
 )
 from .device import BLE_ERRORS, SchneiderLight
-from .protocol import SERVICES
+from .protocol import is_light
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -196,7 +196,7 @@ class SchneiderConfigFlow(ConfigFlow, domain=DOMAIN):
             info.address: f"{_title(info.address)} ({info.address}, {info.rssi} dBm)"
             for info in async_discovered_service_info(self.hass, connectable=True)
             if info.address not in configured
-            and SERVICES.keys() & {uuid.lower() for uuid in info.service_uuids}
+            and is_light(info.name, info.service_uuids)
         }
         if not lights:
             return self.async_abort(reason="no_devices_found")

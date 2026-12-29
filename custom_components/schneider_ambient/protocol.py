@@ -64,6 +64,17 @@ class LightInfo:
     add_dst: bool
 
 
+def is_light(name: str | None, service_uuids: list[str]) -> bool:
+    """Tell if an advertisement is from a light.
+
+    The service is not in the main advertisement, so passive scanners never see it. The
+    name starts with WSC unless it was changed. Connecting shows if it is really a light.
+    """
+    return (name or "").startswith("WSC") or any(
+        service.lower() in SERVICES for service in service_uuids
+    )
+
+
 def uuid(service: str, code: str) -> str:
     """Return the UUID of a characteristic."""
     return service[:4] + code + service[8:]

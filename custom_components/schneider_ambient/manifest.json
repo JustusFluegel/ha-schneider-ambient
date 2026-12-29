@@ -3,6 +3,9 @@
   "name": "Schneider Ambient Light",
   "bluetooth": [
     {
+      "local_name": "WSC*"
+    },
+    {
       "service_uuid": "b35d95c0-6a68-437e-abe7-0ebffd8e0661"
     },
     {
@@ -19,5 +22,5 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/JustusFluegel/ha-schneider-ambient/issues",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
